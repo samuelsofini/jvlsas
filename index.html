@@ -1,9 +1,10 @@
-<!DOCTYPE html>
+!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>JVL SAS - DIGITAL SOLUTIONS</title>
+<meta name="description" content="Agence digitale à Kinshasa. Sites, applications web, mobiles et de bureau.">
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="manifest" href="/manifest.json">
@@ -15,22 +16,23 @@
 <link rel="icon" type="image/png" href="/icon-192.png">
 <style>
   *{box-sizing:border-box}
-  #menu { display: none; }
-  #menu-toggle:checked + #menu { display: block !important; }
-  .dark body { background-color: #0f172a !important; color: white !important; }
-  .dark .bg-white { background-color: #1e293b !important; color: white !important; }
-  .dark .bg-slate-50 { background-color: #0f172a !important; }
-  .dark .text-slate-500, .dark .text-slate-600 { color: #cbd5e1 !important; }
-  .dark header { background-color: #1e293b !important; }
-  input,select,textarea{ color:#000 !important; }
-  .page{ display:none; } .page.active{ display:block; }
-  /* RESPONSIVE EN DUR - MEME SI TAILWIND EST LENT, CA RESTE RESPONSIVE */
+  #menu{display:none}
+  #menu-toggle:checked + #menu{display:block !important}
+  .dark body{background-color:#0f172a !important;color:#fff !important}
+  .dark .bg-white{background-color:#1e293b !important;color:#fff !important}
+  .dark .bg-slate-50{background-color:#0f172a !important}
+  .dark .bg-slate-100{background-color:#334155 !important}
+  .dark .text-slate-500,.dark .text-slate-600{color:#cbd5e1 !important}
+  .dark .text-\[\#0B1E3B\]{color:#D4AF37 !important}
+  .dark header{background-color:#1e293b !important}
+  input,select,textarea{color:#000 !important;background:#fff}
+  .page{display:none}.page.active{display:block}
   img{max-width:100%;height:auto}
   .grid-responsive{display:grid;grid-template-columns:1fr;gap:1rem}
-  @media(min-width:768px){ .grid-responsive{grid-template-columns:repeat(2,1fr)} }
-  @media(min-width:1024px){ .grid-responsive{grid-template-columns:repeat(3,1fr)} }
+  @media(min-width:768px){.grid-responsive{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:1024px){.grid-responsive{grid-template-columns:repeat(3,1fr)}}
   .grid-responsive-2{display:grid;grid-template-columns:1fr;gap:1rem}
-  @media(min-width:768px){ .grid-responsive-2{grid-template-columns:repeat(2,1fr)} }
+  @media(min-width:768px){.grid-responsive-2{grid-template-columns:repeat(2,1fr)}}
   @media(max-width:640px){
     h1{font-size:2rem !important;line-height:1.2 !important}
     .hero-btns{flex-direction:column}
@@ -43,11 +45,11 @@
   <div class="max-w-7xl mx-auto flex justify-between items-center px-5 py-3">
     <a href="#" onclick="showPage('home');return false" class="flex items-center gap-2">
       <div class="w-10 h-10 bg-[#0B1E3B] rounded-lg flex items-center justify-center text-[#D4AF37] font-black text-xl">J</div>
-      <div class="leading-none"><p class="font-black text-xl">JVL <span class="text-[#D4AF37]">SAS</span></p><p class="text- tracking- text-slate-500">DIGITAL SOLUTIONS</p></div>
+      <div class="leading-none"><p class="font-black text-xl">JVL <span class="text-[#D4AF37]">SAS</span></p><p class="text-[10px] tracking-widest text-slate-500">DIGITAL SOLUTIONS</p></div>
     </a>
     <div class="flex items-center gap-2">
-      <button onclick="toggleTheme()" id="themeBtn" class="w-11 h-11 bg-slate-100 rounded-lg text-xl flex items-center justify-center"><i class="fa-solid fa-moon"></i></button>
-      <label for="menu-toggle" class="w-11 h-11 bg-[#0B1E3B] text-white rounded-lg text-xl flex items-center justify-center cursor-pointer"><i class="fa-solid fa-bars"></i></label>
+      <button onclick="toggleTheme()" id="themeBtn" aria-label="Changer de thème" class="w-11 h-11 bg-slate-100 rounded-lg text-xl flex items-center justify-center"><i class="fa-solid fa-moon"></i></button>
+      <label for="menu-toggle" aria-label="Menu" class="w-11 h-11 bg-[#0B1E3B] text-white rounded-lg text-xl flex items-center justify-center cursor-pointer"><i class="fa-solid fa-bars"></i></label>
     </div>
   </div>
   <input type="checkbox" id="menu-toggle" class="hidden">
@@ -59,7 +61,8 @@
     <a href="#" onclick="showPage('contact');return false" class="block py-3"><i class="fa-solid fa-envelope mr-3 text-[#D4AF37]"></i> Contact</a>
   </nav>
 </header>
-<a href="https://wa.me/243983267255?text=Bonjour%20JVL%20SAS%2C%20je%20veux%20un%20projet%20!" target="_blank" class="fixed bottom-5 right-5 z-50 w-14 h-14 bg-green-500 rounded-full flex items-center justify-center text-white text-2xl shadow-lg"><i class="fa-brands fa-whatsapp"></i></a>
+<a href="https://wa.me/243983267255?text=Bonjour%20JVL%20SAS%2C%20je%20veux%20un%20projet%20!" target="_blank" rel="noopener" aria-label="WhatsApp" class="fixed bottom-5 right-5 z-50 w-14 h-14 bg-green-500 rounded-full flex items-center justify-center text-white text-2xl shadow-lg"><i class="fa-brands fa-whatsapp"></i></a>
+
 <div class="pt-20">
 <div id="page-home" class="page active">
   <section class="bg-gradient-to-br from-[#0B1E3B] via-[#123a73] to-[#0B1E3B] pt-12 pb-20 px-5 text-white">
@@ -71,7 +74,7 @@
         <button onclick="showPage('contact')" class="bg-[#D4AF37] text-[#0B1E3B] font-bold px-6 py-3 rounded-xl">Et si on déployait maintenant ? <i class="fa-solid fa-arrow-right"></i></button>
         <button onclick="showPage('services')" class="bg-white/10 border border-white/20 px-6 py-3 rounded-xl">Voir nos services</button>
       </div>
-      <div class="flex gap-6 mt-8 text-sm">
+      <div class="flex flex-wrap gap-6 mt-8 text-sm">
         <span><b class="text-[#D4AF37] text-lg">12+</b> Projets livrés</span>
         <span><b class="text-[#D4AF37] text-lg">100%</b> Clients satisfaits</span>
         <span><b class="text-[#D4AF37] text-lg">24h</b> Réponse</span>
@@ -80,7 +83,7 @@
   </section>
   <section class="max-w-7xl mx-auto px-5 py-12 grid-responsive">
     <button onclick="showPage('services')" class="text-left bg-white p-5 rounded-2xl shadow"><i class="fa-solid fa-layer-group text-3xl text-[#0B1E3B]"></i><h3 class="font-bold mt-2">Nos Services</h3><p class="text-sm text-slate-500">Découvrir →</p></button>
-    <button onclick="showPage('specialites')" class="text-left bg-white p-5 rounded-2xl shadow"><i class="fa-solid fa-code text-3xl text-[#D4AF37]"></i><h3 class="font-bold mt-2">Nos Spécialités</h3><p class="text-sm text-slate-500">PHP, MySQL... →</p></button>
+    <button onclick="showPage('specialites')" class="text-left bg-white p-5 rounded-2xl shadow"><i class="fa-solid fa-code text-3xl text-[#D4AF37]"></i><h3 class="font-bold mt-2">Nos Spécialités</h3><p class="text-sm text-slate-500">PHP, Supabase... →</p></button>
     <button onclick="showPage('projets')" class="text-left bg-white p-5 rounded-2xl shadow"><i class="fa-solid fa-briefcase text-3xl text-[#0B1E3B]"></i><h3 class="font-bold mt-2">Nos Projets</h3><p class="text-sm text-slate-500">Voir nos réalisations →</p></button>
   </section>
   <section class="max-w-7xl mx-auto px-5 pb-8">
@@ -88,6 +91,7 @@
     <div id="homeGrid" class="grid-responsive"></div>
   </section>
 </div>
+
 <div id="page-services" class="page">
   <section class="max-w-7xl mx-auto px-5 py-8">
     <h1 class="text-4xl font-black text-[#0B1E3B]"><i class="fa-solid fa-layer-group text-[#D4AF37]"></i> Nos Services</h1>
@@ -95,41 +99,45 @@
     <div id="servicesGrid" class="grid-responsive mt-8"></div>
   </section>
 </div>
+
 <div id="page-specialites" class="page">
   <section class="max-w-7xl mx-auto px-5 py-8">
     <h2 class="text-3xl font-black mb-6">Spécialités</h2>
     <div class="grid-responsive-2">
       <div class="bg-white p-6 rounded-2xl shadow"><i class="fa-solid fa-code text-4xl text-[#D4AF37]"></i><h3 class="font-bold mt-2">Développement Web</h3><p class="text-sm text-slate-500">PHP, JS, Tailwind, Supabase. Sites rapides et modernes.</p></div>
       <div class="bg-white p-6 rounded-2xl shadow"><i class="fa-solid fa-database text-4xl text-[#D4AF37]"></i><h3 class="font-bold mt-2">Supabase / PostgreSQL</h3><p class="text-sm text-slate-500">Backend, Auth, Realtime, Storage.</p></div>
-      <div class="bg-white p-6 rounded-2xl shadow"><i class="fa-solid fa-mobile-screen text-4xl text-[#D4AF37]"></i><h3 class="font-bold mt-2">Mobile / PWA</h3><p class="text-sm text-slate-500">Android & iOS, installable comme WhatsApp.</p></div>
+      <div class="bg-white p-6 rounded-2xl shadow"><i class="fa-solid fa-mobile-screen text-4xl text-[#D4AF37]"></i><h3 class="font-bold mt-2">Mobile / PWA</h3><p class="text-sm text-slate-500">Android &amp; iOS, installable comme WhatsApp.</p></div>
       <div class="bg-white p-6 rounded-2xl shadow"><i class="fa-solid fa-shield-halved text-4xl text-[#D4AF37]"></i><h3 class="font-bold mt-2">Cybersécurité</h3><p class="text-sm text-slate-500">Protection, sauvegardes, bonnes pratiques.</p></div>
     </div>
   </section>
 </div>
+
 <div id="page-projets" class="page">
   <section class="max-w-7xl mx-auto px-5 py-8">
     <h2 class="text-3xl font-black mb-2">Tous nos Projets <span id="projCount" class="text-[#D4AF37] text-lg"></span></h2>
     <p class="text-slate-500 mb-6">Des projets réels, livrés à Kinshasa. Clique sur Contact pour commander le même.</p>
     <div class="flex flex-wrap gap-2 mb-6">
-      <button onclick="filterProjects('all')" class="filter-btn bg-[#0B1E3B] text-white px-4 py-2 rounded-full text-sm font-bold">Tous</button>
-      <button onclick="filterProjects('Développement Web')" class="filter-btn bg-white px-4 py-2 rounded-full text-sm font-bold shadow">Web</button>
-      <button onclick="filterProjects('App Mobile')" class="filter-btn bg-white px-4 py-2 rounded-full text-sm font-bold shadow">Mobile</button>
-      <button onclick="filterProjects('E-commerce')" class="filter-btn bg-white px-4 py-2 rounded-full text-sm font-bold shadow">E-commerce</button>
+      <button data-cat="all" onclick="filterProjects('all')" class="filter-btn px-4 py-2 rounded-full text-sm font-bold shadow">Tous</button>
+      <button data-cat="Développement Web" onclick="filterProjects('Développement Web')" class="filter-btn px-4 py-2 rounded-full text-sm font-bold shadow">Web</button>
+      <button data-cat="App Mobile" onclick="filterProjects('App Mobile')" class="filter-btn px-4 py-2 rounded-full text-sm font-bold shadow">Mobile</button>
+      <button data-cat="E-commerce" onclick="filterProjects('E-commerce')" class="filter-btn px-4 py-2 rounded-full text-sm font-bold shadow">E-commerce</button>
     </div>
     <div id="projetsGrid" class="grid-responsive"></div>
     <p id="projEmpty" class="hidden text-slate-500">Aucun projet.</p>
   </section>
 </div>
+
 <div id="page-contact" class="page">
   <section class="max-w-xl mx-auto px-5 py-8">
     <h2 class="text-3xl font-black mb-6">Contact</h2>
     <div id="contactSuccess" class="hidden bg-green-100 text-green-700 p-4 rounded-xl font-bold mb-4">Message envoyé ! On te répond sous 24h.</div>
-    <form onsubmit="sendMessage(event)" class="bg-white p-6 rounded-2xl shadow space-y-3">
+    <div id="contactError" class="hidden bg-red-100 text-red-600 p-4 rounded-xl font-bold mb-4">Échec de l'envoi. Écris-nous sur WhatsApp.</div>
+    <form id="contactForm" onsubmit="sendMessage(event)" class="bg-white p-6 rounded-2xl shadow space-y-3">
       <input id="c_nom" required placeholder="Ton nom" class="w-full border p-3 rounded-lg">
       <input id="c_email" type="email" required placeholder="Email" class="w-full border p-3 rounded-lg">
       <select id="c_service" class="w-full border p-3 rounded-lg"><option>Site Vitrine - 150$</option><option>Site Dynamique - 300$</option><option>Application Web - 500$</option><option>Application Mobile - 800$</option><option>Application Bureau - 600$</option></select>
       <textarea id="c_msg" required placeholder="Ton projet..." rows="4" class="w-full border p-3 rounded-lg"></textarea>
-      <button class="w-full bg-[#0B1E3B] text-white py-3 rounded-lg font-bold">Envoyer <i class="fa-solid fa-paper-plane ml-1"></i></button>
+      <button id="c_btn" class="w-full bg-[#0B1E3B] text-white py-3 rounded-lg font-bold">Envoyer <i class="fa-solid fa-paper-plane ml-1"></i></button>
     </form>
     <div class="bg-white p-6 rounded-2xl shadow mt-5 text-sm space-y-2">
       <p><i class="fa-solid fa-envelope mr-2 text-[#D4AF37]"></i> contact@jvlsas.cd</p>
@@ -138,8 +146,9 @@
     </div>
   </section>
 </div>
+
 <div id="page-admin" class="page">
-  <div id="adminLogin" class="bg-[#0B1E3B] min-h-screen flex items-center justify-center p-4" style="margin:-2rem -1.25rem 0 -1.25rem">
+  <div id="adminLogin" class="bg-[#0B1E3B] min-h-screen flex items-center justify-center p-4" style="margin:-5rem 0 0 0">
     <form onsubmit="doLogin(event)" class="bg-white p-8 rounded-2xl w-full max-w-md shadow-2xl">
       <h1 class="font-black text-2xl text-center mb-1">JVL <span class="text-[#D4AF37]">SAS</span></h1>
       <p class="text-center text-slate-500 text-sm mb-6">Espace réservé</p>
@@ -155,17 +164,18 @@
       <div class="flex gap-2 items-center"><span id="adminEmail" class="text-sm hidden md:block"></span><button onclick="doLogout()" class="bg-red-500 px-4 py-2 rounded-lg text-sm"><i class="fa-solid fa-right-from-bracket"></i> Déconnexion</button></div>
     </div>
     <div class="max-w-6xl mx-auto p-5">
-      <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+      <div class="grid grid-cols-3 gap-4">
         <div class="bg-white p-6 rounded-xl shadow"><p id="statProjets" class="text-3xl font-black">0</p><p class="text-slate-500">Projets</p></div>
         <div class="bg-white p-6 rounded-xl shadow"><p id="statMessages" class="text-3xl font-black">0</p><p class="text-slate-500">Messages</p></div>
         <div class="bg-white p-6 rounded-xl shadow"><p id="statServices" class="text-3xl font-black">0</p><p class="text-slate-500">Services</p></div>
       </div>
-      <form onsubmit="addProject(event)" class="bg-white p-6 rounded-2xl shadow mt-6 space-y-3">
+      <form id="projForm" onsubmit="addProject(event)" class="bg-white p-6 rounded-2xl shadow mt-6 space-y-3">
         <h3 class="font-bold">Ajouter un projet</h3>
         <input id="p_title" required placeholder="Titre" class="w-full border p-3 rounded-lg">
         <select id="p_cat" class="w-full border p-3 rounded-lg"><option>Développement Web</option><option>App Mobile</option><option>E-commerce</option><option>Design</option><option>Cybersécurité</option></select>
         <input id="p_img" placeholder="Lien image https://..." class="w-full border p-3 rounded-lg">
         <input id="p_desc" placeholder="Description" class="w-full border p-3 rounded-lg">
+        <input id="p_icon" placeholder="Icône Font Awesome ex: fa-solid fa-taxi" class="w-full border p-3 rounded-lg">
         <input id="p_price" placeholder="Prix ex: 300$ (optionnel)" class="w-full border p-3 rounded-lg">
         <button class="bg-[#0B1E3B] text-white px-6 py-3 rounded-lg font-bold">Ajouter</button>
       </form>
@@ -176,6 +186,7 @@
     </div>
   </div>
 </div>
+
 <footer class="bg-[#0B1E3B] text-white pt-12 pb-6 px-5 mt-16">
   <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-8">
     <div><p class="font-black text-2xl">JVL <span class="text-[#D4AF37]">SAS</span></p><p class="text-slate-300 text-sm mt-2">Agence digitale à Kinshasa. Sites, applications web, mobiles et de bureau.</p></div>
@@ -185,13 +196,14 @@
   <div class="max-w-7xl mx-auto border-t border-white/10 mt-8 pt-4 text-center text-xs text-slate-400">© 2026 JVL SAS - Tous droits réservés - Kinshasa, RDC</div>
 </footer>
 </div>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL = "https://dqiwymimpqaorfwafrav.supabase.co";
 const SUPABASE_KEY = "sb_publishable_pTNJFk725h2vRnrXwbps-w_MubEw-Vh";
-const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-let allProjects=[], allServices=[], currentFilter='all';
-// VRAIS PROJETS - AVEC VRAIES IMAGES, VRAIS PRIX, VRAIS TITRES KINSHASA
+let sb = null;
+try { sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY); } catch(e){ console.warn('Supabase indisponible', e); }
+
 const REAL_PROJECTS = [
   { title: "Boulangerie Le Pain d'Or - Kinshasa", category: "Développement Web", description: "Site vitrine + commande en ligne pour boulangerie à Gombe. Menu, photos, WhatsApp direct.", image_url: "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=800&q=80", icon: "fa-solid fa-bread-slice", price: "150$" },
   { title: "Boutique Mode Kinois - E-commerce", category: "E-commerce", description: "Boutique en ligne complète : panier, paiement, livraison à Kinshasa. 200+ produits.", image_url: "https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800&q=80", icon: "fa-solid fa-bag-shopping", price: "500$" },
@@ -208,26 +220,175 @@ const REAL_SERVICES = [
   { title: "Application Bureau", description: "Logiciels Windows pour entreprises. Gestion stock, facturation, clients.", icon: "fa-solid fa-desktop", price: "À partir de 600$" },
   { title: "E-commerce", description: "Boutique en ligne complète : panier, paiement Mobile Money, livraison.", icon: "fa-solid fa-cart-shopping", price: "À partir de 500$" }
 ];
+let allProjects = REAL_PROJECTS, allServices = REAL_SERVICES, currentFilter = 'all';
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '';
+const safeIcon = i => {
+  i = String(i || '').trim();
+  if (!/^[\w\- ]+$/.test(i) || !i) return 'fa-solid fa-star';
+  return /\bfa-(solid|regular|brands)\b|\bfa[srb]\b/.test(i) ? i : 'fa-solid ' + i;
+};
+
+/* THEME */
+function getTheme(){ try { return localStorage.getItem('jvl_theme') || 'light'; } catch(e){ return 'light'; } }
 function applyTheme(){
-  const t = localStorage.getItem('jvl_theme') || 'light';
-  document.documentElement.classList.toggle('dark', t==='dark');
-  document.getElementById('themeBtn').innerHTML = t==='dark' ? '<i class="fa-solid fa-sun text-amber-500"></i>' : '<i class="fa-solid fa-moon"></i>';
+  const t = getTheme();
+  document.documentElement.classList.toggle('dark', t === 'dark');
+  $('themeBtn').innerHTML = t === 'dark' ? '<i class="fa-solid fa-sun text-amber-500"></i>' : '<i class="fa-solid fa-moon"></i>';
 }
 function toggleTheme(){
-  const cur = localStorage.getItem('jvl_theme') || 'light';
-  localStorage.setItem('jvl_theme', cur==='dark' ? 'light' : 'dark');
+  try { localStorage.setItem('jvl_theme', getTheme() === 'dark' ? 'light' : 'dark'); } catch(e){}
   applyTheme();
 }
-applyTheme();
+
+/* NAVIGATION */
 function showPage(name){
-  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  document.getElementById('page-'+name).classList.add('active');
-  document.getElementById('menu-toggle').checked=false;
-  window.scrollTo({top:0});
-  if(name==='admin') checkAdmin();
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  $('page-' + name).classList.add('active');
+  $('menu-toggle').checked = false;
+  window.scrollTo({ top: 0 });
+  if (name === 'admin') checkAdmin();
 }
-function filterProjects(cat){
-  currentFilter = cat;
-  renderProjects();
-  document.querySelectorAll('.filter-btn').forEach(b=>{
-    const isActive = (cat==='all' && b.textContent.trim()==='Tous') || b.textCont
+
+/* RENDU */
+function projectCard(p){
+  const img = safeUrl(p.image_url);
+  const visual = img
+    ? `<img src="${esc(img)}" alt="${esc(p.title)}" loading="lazy" class="w-full h-44 object-cover" onerror="this.outerHTML='<div class=&quot;h-44 flex items-center justify-center text-[#D4AF37] text-5xl bg-[#0B1E3B]&quot;><i class=&quot;${esc(safeIcon(p.icon))}&quot;></i></div>'">`
+    : `<div class="h-44 flex items-center justify-center text-[#D4AF37] text-5xl bg-[#0B1E3B]"><i class="${esc(safeIcon(p.icon))}"></i></div>`;
+  const badge = `<span class="absolute top-3 left-3 w-10 h-10 rounded-lg bg-[#0B1E3B] text-[#D4AF37] flex items-center justify-center text-lg shadow"><i class="${esc(safeIcon(p.icon))}"></i></span>`;
+  return `<article class="bg-white rounded-2xl shadow overflow-hidden"><div class="relative">${visual}${badge}</div><div class="p-5">
+    <span class="text-xs font-bold text-[#D4AF37]">${esc(p.category)}</span>
+    <h3 class="font-bold mt-1">${esc(p.title)}</h3>
+    <p class="text-sm text-slate-500 mt-1">${esc(p.description)}</p>
+    ${p.price ? `<p class="font-black mt-3 text-[#0B1E3B]">${esc(p.price)}</p>` : ''}
+  </div></article>`;
+}
+function renderHome(){ $('homeGrid').innerHTML = allProjects.slice(0, 3).map(projectCard).join(''); }
+function renderServices(){
+  $('servicesGrid').innerHTML = allServices.map(s => `<div class="bg-white p-6 rounded-2xl shadow">
+    <i class="${esc(safeIcon(s.icon))} text-4xl text-[#D4AF37]"></i>
+    <h3 class="font-bold mt-3">${esc(s.title)}</h3>
+    <p class="text-sm text-slate-500 mt-1">${esc(s.description)}</p>
+    <p class="font-black mt-3">${esc(s.price)}</p>
+    <button onclick="showPage('contact')" class="mt-4 w-full bg-[#0B1E3B] text-white py-2 rounded-lg font-bold">Commander</button>
+  </div>`).join('');
+  $('statServices').textContent = allServices.length;
+}
+function renderProjects(){
+  const list = currentFilter === 'all' ? allProjects : allProjects.filter(p => p.category === currentFilter);
+  $('projetsGrid').innerHTML = list.map(projectCard).join('');
+  $('projEmpty').classList.toggle('hidden', list.length > 0);
+  $('projCount').textContent = '(' + list.length + ')';
+  document.querySelectorAll('.filter-btn').forEach(b => {
+    const on = b.dataset.cat === currentFilter;
+    b.classList.toggle('bg-[#0B1E3B]', on);
+    b.classList.toggle('text-white', on);
+    b.classList.toggle('bg-white', !on);
+  });
+}
+function filterProjects(cat){ currentFilter = cat; renderProjects(); }
+function renderAll(){ renderHome(); renderServices(); renderProjects(); }
+
+/* CHARGEMENT SUPABASE (le site garde les données par défaut en cas d'échec) */
+async function loadData(){
+  if (!sb) return;
+  try {
+    const { data, error } = await sb.from('projects').select('*').order('created_at', { ascending: false });
+    if (!error && data && data.length) allProjects = data;
+  } catch(e){ console.warn(e); }
+  try {
+    const { data, error } = await sb.from('services').select('*').order('id', { ascending: true });
+    if (!error && data && data.length) allServices = data;
+  } catch(e){ console.warn(e); }
+  renderAll();
+}
+
+/* CONTACT */
+async function sendMessage(e){
+  e.preventDefault();
+  $('contactSuccess').classList.add('hidden');
+  $('contactError').classList.add('hidden');
+  const btn = $('c_btn'); btn.disabled = true;
+  const payload = {
+    nom: $('c_nom').value.trim(),
+    email: $('c_email').value.trim(),
+    message: '[' + $('c_service').value + '] ' + $('c_msg').value.trim()
+  };
+  let ok = false;
+  try {
+    if (sb) { const { error } = await sb.from('messages').insert([payload]); ok = !error; if (error) console.warn(error); }
+  } catch(err){ console.warn(err); }
+  btn.disabled = false;
+  if (ok) { $('contactForm').reset(); $('contactSuccess').classList.remove('hidden'); }
+  else { $('contactError').classList.remove('hidden'); }
+}
+
+/* ADMIN */
+async function checkAdmin(){
+  if (!sb) return;
+  const { data } = await sb.auth.getSession();
+  const session = data && data.session;
+  $('adminLogin').classList.toggle('hidden', !!session);
+  $('adminDash').classList.toggle('hidden', !session);
+  if (session) { $('adminEmail').textContent = session.user.email; loadAdmin(); }
+}
+async function doLogin(e){
+  e.preventDefault();
+  const err = $('loginError'); err.classList.add('hidden');
+  const { error } = await sb.auth.signInWithPassword({ email: $('loginEmail').value.trim(), password: $('loginPass').value });
+  if (error) { err.textContent = 'Identifiants incorrects.'; err.classList.remove('hidden'); return; }
+  checkAdmin();
+}
+async function doLogout(){ await sb.auth.signOut(); checkAdmin(); }
+async function loadAdmin(){
+  await loadData();
+  $('statProjets').textContent = allProjects.length;
+  $('adminProjects').innerHTML = allProjects.filter(p => p.id).map(p =>
+    `<div class="flex justify-between items-center gap-2 py-2 border-b border-slate-200 text-sm"><span><i class="${esc(safeIcon(p.icon))} text-[#D4AF37] mr-2"></i>${esc(p.title)}</span><button onclick="deleteRow('projects',${Number(p.id)})" class="text-red-500 font-bold">Suppr.</button></div>`
+  ).join('') || '<p class="text-slate-500 text-sm">Aucun projet en base.</p>';
+  const { data: msgs } = await sb.from('messages').select('*').order('created_at', { ascending: false });
+  const list = msgs || [];
+  $('statMessages').textContent = list.length;
+  $('adminMessages').innerHTML = list.map(m =>
+    `<div class="py-2 border-b border-slate-200 text-sm"><b>${esc(m.nom)}</b> - ${esc(m.email)}<p class="text-slate-500">${esc(m.message)}</p><button onclick="deleteRow('messages',${Number(m.id)})" class="text-red-500 font-bold text-xs mt-1">Supprimer</button></div>`
+  ).join('') || '<p class="text-slate-500 text-sm">Aucun message.</p>';
+}
+async function addProject(e){
+  e.preventDefault();
+  const row = {
+    title: $('p_title').value.trim(),
+    category: $('p_cat').value,
+    image_url: $('p_img').value.trim(),
+    description: $('p_desc').value.trim(),
+    icon: safeIcon($('p_icon').value || 'fa-solid fa-briefcase')
+  };
+  const price = $('p_price').value.trim();
+  let { error } = await sb.from('projects').insert([price ? { ...row, price } : row]);
+  if (error && price) ({ error } = await sb.from('projects').insert([row])); // colonne price absente
+  if (error) { alert('Erreur : ' + error.message); return; }
+  $('projForm').reset();
+  loadAdmin();
+}
+async function deleteRow(table, id){
+  if (!confirm('Supprimer ?')) return;
+  const { error } = await sb.from(table).delete().eq('id', id);
+  if (error) alert('Erreur : ' + error.message);
+  loadAdmin();
+}
+
+/* DÉMARRAGE */
+applyTheme();
+renderAll();
+loadData();
+if (location.pathname.replace(/\/$/, '') === '/admin' || location.hash === '#admin') showPage('admin');
+
+/* PWA */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(console.warn));
+}
+</script>
+</body>
+</html>
