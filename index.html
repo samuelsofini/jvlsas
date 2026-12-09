@@ -13,7 +13,6 @@
 <link rel="apple-touch-icon" href="/icon-192.png">
 <link rel="icon" type="image/png" href="/icon-192.png">
 <style>
-  /* TON CSS PHP EXACT */
   #menu { display: none; }
   #menu-toggle:checked + #menu { display: block !important; }
   .dark body { background-color: #0f172a !important; color: white !important; }
@@ -26,8 +25,6 @@
 </style>
 </head>
 <body class="bg-slate-50">
-
-<!-- HEADER.PHP - COPIE EXACTE -->
 <header class="fixed top-0 w-full z-50 bg-white/95 backdrop-blur shadow">
   <div class="max-w-7xl mx-auto flex justify-between items-center px-5 py-3">
     <a href="#" onclick="showPage('home');return false" class="flex items-center gap-2">
@@ -49,10 +46,7 @@
   </nav>
 </header>
 <a href="https://wa.me/243983267255?text=Bonjour%20JVL%20SAS%2C%20je%20veux%20un%20projet%20!" target="_blank" class="fixed bottom-5 right-5 z-50 w-14 h-14 bg-green-500 rounded-full flex items-center justify-center text-white text-2xl shadow-lg"><i class="fa-brands fa-【entity-whatsapp¦canonical_name=WhatsApp】"></i></a>
-
 <div class="pt-20">
-
-<!-- ACCUEIL - HERO BLEU NUIT DE TON PHP -->
 <div id="page-home" class="page active">
   <section class="bg-gradient-to-br from-[#0B1E3B] via-[#123a73] to-[#0B1E3B] pt-12 pb-20 px-5 text-white">
     <div class="max-w-7xl mx-auto">
@@ -75,16 +69,12 @@
     <div id="homeGrid" class="grid md:grid-cols-3 gap-5"></div>
   </section>
 </div>
-
-<!-- SERVICES -->
 <div id="page-services" class="page">
   <section class="max-w-7xl mx-auto px-5 py-8">
     <h1 class="text-4xl font-black text-[#0B1E3B]"><i class="fa-solid fa-layer-group text-[#D4AF37]"></i> Nos Services</h1>
     <div id="servicesGrid" class="grid md:grid-cols-3 gap-4 mt-8"></div>
   </section>
 </div>
-
-<!-- SPECIALITES -->
 <div id="page-specialites" class="page">
   <section class="max-w-7xl mx-auto px-5 py-8">
     <h2 class="text-3xl font-black mb-6">Spécialités</h2>
@@ -96,8 +86,6 @@
     </div>
   </section>
 </div>
-
-<!-- PROJETS -->
 <div id="page-projets" class="page">
   <section class="max-w-7xl mx-auto px-5 py-8">
     <h2 class="text-3xl font-black mb-6">Tous nos Projets <span id="projCount" class="text-[#D4AF37] text-lg"></span></h2>
@@ -105,8 +93,6 @@
     <p id="projEmpty" class="hidden text-slate-500">Aucun projet.</p>
   </section>
 </div>
-
-<!-- CONTACT -->
 <div id="page-contact" class="page">
   <section class="max-w-xl mx-auto px-5 py-8">
     <h2 class="text-3xl font-black mb-6">Contact</h2>
@@ -124,8 +110,6 @@
     </div>
   </section>
 </div>
-
-<!-- ADMIN - COPIE DE TON admin/login.php + dashboard.php - PAS DE LIEN DANS LE MENU -->
 <div id="page-admin" class="page">
   <div id="adminLogin" class="bg-[#0B1E3B] min-h-screen flex items-center justify-center p-4" style="margin:-2rem -1.25rem 0 -1.25rem">
     <form onsubmit="doLogin(event)" class="bg-white p-8 rounded-2xl w-full max-w-md shadow-2xl">
@@ -163,8 +147,6 @@
     </div>
   </div>
 </div>
-
-<!-- FOOTER.PHP - TON VRAI FOOTER 3 COLONNES -->
 <footer class="bg-[#0B1E3B] text-white pt-12 pb-6 px-5 mt-16">
   <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-8">
     <div><p class="font-black text-2xl">JVL <span class="text-[#D4AF37]">SAS</span></p><p class="text-slate-300 text-sm mt-2">Agence digitale à Kinshasa. Sites, applications web, mobiles et de bureau.</p></div>
@@ -174,15 +156,12 @@
   <div class="max-w-7xl mx-auto border-t border-white/10 mt-8 pt-4 text-center text-xs text-slate-400">© 2026 JVL SAS - Tous droits réservés - Kinshasa, RDC</div>
 </footer>
 </div>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL = "https://dqiwymimpqaorfwafrav.supabase.co";
 const SUPABASE_KEY = "sb_publishable_pTNJFk725h2vRnrXwbps-w_MubEw-Vh";
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 let allProjects=[], allServices=[];
-
-// DEMO - SI SUPABASE EST VIDE, ON AFFICHE ÇA POUR LE PREMIER TEMPS
 const DEMO_PROJECTS = [
   { title: "Site Vitrine - Entreprise Kinshasa", category: "Développement Web", description: "Site vitrine moderne pour entreprise locale.", image_url: "https://picsum.photos/600/350?random=1", icon: "fa-solid fa-globe" },
   { title: "Application Web de Gestion", category: "App Web", description: "Gestion stock, clients et factures.", image_url: "https://picsum.photos/600/350?random=2", icon: "fa-solid fa-laptop-code" },
@@ -195,7 +174,6 @@ const DEMO_SERVICES = [
   { title: "Application Mobile", description: "Android & iOS, rapide et moderne. Installable comme WhatsApp.", icon: "fa-solid fa-mobile-screen" },
   { title: "Application Bureau", description: "Logiciels Windows pour entreprises. Gestion stock, facturation, clients.", icon: "fa-solid fa-desktop" }
 ];
-
 function applyTheme(){
   const t = localStorage.getItem('jvl_theme') || 'light';
   document.documentElement.classList.toggle('dark', t==='dark');
@@ -207,7 +185,6 @@ function toggleTheme(){
   applyTheme();
 }
 applyTheme();
-
 function showPage(name){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.getElementById('page-'+name).classList.add('active');
@@ -257,4 +234,9 @@ async function loadAdmin(){
   document.getElementById('statMessages').textContent = (m||[]).length;
   document.getElementById('statServices').textContent = allServices.length;
   document.getElementById('adminProjects').innerHTML = allProjects.map(x=>`<div class="flex justify-between border-b py-2"><span>${x.title} <small class="text-slate-400">${x.category}</small></span><button onclick="deleteProject(${x.id})" class="text-red-500 font-bold">X</button></div>`).join('') || 'Aucun - les 3 projets demo affichés sur le site ne sont pas en base';
-  document.getElementById('adminMessages').innerHTML = (m||[]).
+  document.getElementById('adminMessages').innerHTML = (m||[]).map(x=>`<div class="border-b py-2"><b>${x.nom} - ${x.email}</b><p class="text-sm">${x.message}</p><button onclick="deleteMessage(${x.id})" class="text-red-500 text-xs font-bold">Supprimer</button></div>`).join('') || 'Aucun message';
+  loadPublic();
+}
+async function addProject(e){
+  e.preventDefault();
+  const {error} = await supabaseClient.from('projects').insert([{title:document.getElementById
