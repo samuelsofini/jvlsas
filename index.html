@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JVL SAS - DIGITAL SOLUTIONS</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<!-- PWA -->
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0B1E3B">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="JVL SAS">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="icon" type="image/png" href="/icon-192.png">
+<style>
+  #menu { display: none; }
+  #menu-toggle:checked + #menu { display: block !important; }
+  .dark body { background-color: #0f172a !important; color: white !important; }
+  .dark .bg-white { background-color: #1e293b !important; color: white !important; }
+  .dark .bg-slate-50 { background-color: #0f172a !important; }
+  .dark .text-slate-500, .dark .text-slate-600 { color: #cbd5e1 !important; }
+  .dark header { background-color: #1e293b !important; }
+  .dark .border { border-color: #334155 !important; }
+  input,select,textarea{ color:#000 !important; }
+  .page{ display:none; } .page.active{ display:block; }
+</style>
+</head>
+<body class="bg-slate-50">
+
+<!-- HEADER - EXACTEMENT TON PHP -->
+<header class="fixed top-0 w-full z-50 bg-white/95 backdrop-blur shadow">
+  <div class="max-w-7xl mx-auto flex justify-between items-center px-5 py-3">
+    <a href="#" onclick="showPage('home');return false" class="flex items-center gap-2">
+      <div class="w-10 h-10 bg-[#0B1E3B] rounded-lg flex items-center justify-center text-[#D4AF37] font-black text-xl">J</div>
+      <div class="leading-none"><p class="font-black text-xl">JVL <span class="text-[#D4AF37]">SAS</span></p><p class="text- tracking- text-slate-500">DIGITAL SOLUTIONS</p></div>
+    </a>
+    <div class="flex items-center gap-2">
+      <button onclick="toggleTheme()" class="w-11 h-11 bg-slate-100 rounded-lg text-xl flex items-center justify-center"><span id="themeIcon"><i class="fa-solid fa-moon"></i></span></button>
+      <label for="menu-toggle" class="w-11 h-11 bg-[#0B1E3B] text-white rounded-lg text-xl flex items-center justify-center cursor-pointer"><i class="fa-solid fa-bars"></i></label>
+    </div>
+  </div>
+  <input type="checkbox" id="menu-toggle" class="hidden">
+  <nav id="menu" class="bg-[#0B1E3B] text-white px-6 py-4">
+    <a href="#" onclick="showPage('home');return false" class="block py-3 border-b border-white/10"><i class="fa-solid fa-house mr-3 text-[#D4AF37]"></i> Accueil</a>
+    <a href="#" onclick="showPage('services');return false" class="block py-3 border-b border-white/10"><i class="fa-solid fa-layer-group mr-3 text-[#D4AF37]"></i> Services</a>
+    <a href="#" onclick="showPage('specialites');return false" class="block py-3 border-b border-white/10"><i class="fa-solid fa-code mr-3 text-[#D4AF37]"></i> Spécialités</a>
+    <a href="#" onclick="showPage('projets');return false" class="block py-3 border-b border-white/10"><i class="fa-solid fa-briefcase mr-3 text-[#D4AF37]"></i> Projets</a>
+    <a href="#" onclick="showPage('contact');return false" class="block py-3"><i class="fa-solid fa-envelope mr-3 text-[#D4AF37]"></i> Contact</a>
+  </nav>
+</header>
+<a href="https://wa.me/243983267255?text=Bonjour%20JVL%20SAS%2C%20je%20veux%20un%20projet%20!" target="_blank" class="fixed bottom-5 right-5 z-50 w-14 h-14 bg-green-500 rounded-full flex items-center justify-center text-white text-2xl shadow-lg"><i class="fa-brands fa-whatsapp"></i></a>
+
+<div class="pt-">
+<!-- ACCUEIL -->
+<div id="page-home" class="page active">
+  <section class="max-w-7xl mx-auto px-5 py-10">
+    <h1 class="text-4xl md:text-6xl font-black leading-tight">On transforme vos idées<br><span class="text-[#D4AF37]">en solutions digitales.</span></h1>
+    <p class="mt-4 text-slate-500 max-w-2xl">JVL SAS crée des sites web, applications et solutions sur-mesure pour les entreprises en RDC.</p>
+    <div class="flex gap-3 mt-8">
+      <button onclick="showPage('projets')" class="bg-[#0B1E3B] text-white px-6 py-3 rounded-xl font-bold">Voir nos projets</button>
+      <button onclick="showPage('contact')" class="border px-6 py-3 rounded-xl font-bold">Nous contacter</button>
+    </div>
+    <h2 class="text-2xl font-black mt-16 mb-5">Derniers projets</h2>
+    <div id="homeGrid" class="grid md:grid-cols-3 gap-5"></div>
+  </section>
+</div>
+
+<!-- SERVICES -->
+<div id="page-services" class="page">
+  <section class="max-w-7xl mx-auto px-5 py-10"><h2 class="text-3xl font-black mb-6">Nos Services</h2><div id="servicesGrid" class="grid md:grid-cols-3 gap-5"></div></section>
+</div>
+
+<!-- SPECIALITES -->
+<div id="page-specialites" class="page">
+  <section class="max-w-7xl mx-auto px-5 py-10"><h2 class="text-3xl font-black mb-6">Spécialités</h2>
+  <div class="grid md:grid-cols-2 gap-5">
+    <div class="bg-white p-6 rounded-2xl shadow"><i class="fa-brands fa-react text-4xl text-[#D4AF37]"></i><h3 class="font-bold mt-2">React / Next.js</h3><p class="text-sm text-slate-500">Frontend moderne, rapide, scalable.</p></div>
+    <div class="bg-white p-6 rounded-2xl shadow"><i class="fa-solid fa-database text-4xl text-[#D4AF37]"></i><h3 class="font-bold mt-2">Supabase / PostgreSQL</h3><p class="text-sm text-slate-500">Backend, Auth, Realtime, Storage.</p></div>
+    <div class="bg-white p-6 rounded-2xl shadow"><i class="fa-brands fa-flutter text-4xl text-[#D4AF37]"></i><h3 class="font-bold mt-2">Flutter</h3><p class="text-sm text-slate-500">Apps Android / iOS avec une seule base de code.</p></div>
+    <div class="bg-white p-6 rounded-2xl shadow"><i class="fa-solid fa-cloud text-4xl text-[#D4AF37]"></i><h3 class="font-bold mt-2">Vercel / Cloud</h3><p class="text-sm text-slate-500">Déploiement rapide, sécurisé, partout.</p></div>
+  </div></section>
+</div>
+
+<!-- PROJETS -->
+<div id="page-projets" class="page">
+  <section class="max-w-7xl mx-auto px-5 py-10">
+    <h2 class="text-3xl font-black mb-6">Tous nos Projets <span id="projCount" class="text-[#D4AF37] text-lg"></span></h2>
+    <div id="projetsGrid" class="grid md:grid-cols-3 gap-5"></div>
+    <p id="projEmpty" class="hidden text-slate-500">Aucun projet. Ajoute-en depuis /admin</p>
+  </section>
+</div>
+
+<!-- CONTACT -->
+<div id="page-contact" class="page">
+  <section class="max-w-xl mx-auto px-5 py-10"><h2 class="text-3xl font-black mb-6">Contact</h2>
+  <div id="contactSuccess" class="hidden bg-green-100 text-green-700 p-4 rounded-xl font-bold mb-4">Message envoyé ! On te répond très vite.</div>
+  <form onsubmit="sendMessage(event)" class="bg-white p-6 rounded-2xl shadow space-y-3">
+    <input id="c_nom" required placeholder="Ton nom" class="w-full border p-3 rounded-lg">
+    <input id="c_email" type="email" required placeholder="Email" class="w-full border p-3 rounded-lg">
+    <textarea id="c_msg" required placeholder="Ton projet..." rows="4" class="w-full border p-3 rounded-lg"></textarea>
+    <button class="w-full bg-[#0B1E3B] text-white py-3 rounded-lg font-bold">Envoyer</button>
+  </form>
+  <p class="text-center text-slate-500 text-sm mt-4">Kinshasa, RDC • +243 983 267 255</p>
+  </section>
+</div>
+
+<!-- ADMIN - CACHÉ, PAS DE LIEN DANS LE MENU -->
+<div id="page-admin" class="page">
+  <div id="adminLogin" class="min-h- flex items-center justify-center p-4 bg-[#0B1E3B]">
+    <form onsubmit="doLogin(event)" class="bg-white p-8 rounded-2xl w-full max-w-md shadow-2xl">
+      <h1 class="font-black text-2xl text-center mb-1">JVL <span class="text-[#D4AF37]">SAS</span></h1>
+      <p class="text-center text-slate-500 text-sm mb-6">Espace réservé</p>
+      <p id="loginError" class="hidden bg-red-100 text-red-600 p-3 rounded mb-4 text-sm"></p>
+      <input id="loginEmail" type="email" placeholder="Email admin" required class="w-full border p-3 rounded-lg mb-3">
+      <input id="loginPass" type="password" placeholder="Mot de passe" required class="w-full border p-3 rounded-lg mb-4">
+      <button class="w-full bg-[#0B1E3B] text-white py-3 rounded-lg font-bold">Se connecter</button>
+    </form>
+  </div>
+  <div id="adminDash" class="hidden">
+    <div class="bg-[#0B1E3B] text-white p-5 flex justify-between items-center">
+      <h1 class="font-black text-xl">JVL SAS - ADMIN</h1>
+      <div class="flex gap-2 items-center"><span id="adminEmail" class="text-sm hidden md:block"></span><button onclick="doLogout()" class="bg-red-500 px-4 py-2 rounded-lg text-sm"><i class="fa-solid fa-right-from-bracket"></i> Déconnexion</button></div>
+    </div>
+    <div class="max-w-6xl mx-auto p-5">
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+        <div class="bg-white p-6 rounded-xl shadow"><p id="statProjets" class="text-3xl font-black">0</p><p class="text-slate-500">Projets</p></div>
+        <div class="bg-white p-6 rounded-xl shadow"><p id="statMessages" class="text-3xl font-black">0</p><p class="text-slate-500">Messages</p></div>
+        <div class="bg-white p-6 rounded-xl shadow"><p id="statServices" class="text-3xl font-black">0</p><p class="text-slate-500">Services</p></div>
+      </div>
+      <form onsubmit="addProject(event)" class="bg-white p-6 rounded-2xl shadow mt-6 space-y-3">
+        <h3 class="font-bold">Ajouter un projet</h3>
+        <input id="p_title" required placeholder="Titre" class="w-full border p-3 rounded-lg">
+        <select id="p_cat" class="w-full border p-3 rounded-lg"><option>Développement Web</option><option>App Mobile</option><option>Design</option><option>Cybersécurité</option></select>
+        <input id="p_img" placeholder="Lien image https://... (optionnel)" class="w-full border p-3 rounded-lg">
+        <input id="p_desc" placeholder="Description" class="w-full border p-3 rounded-lg">
+        <button class="bg-[#0B1E3B] text-white px-6 py-3 rounded-lg font-bold">Ajouter</button>
+      </form>
+      <div class="grid md:grid-cols-2 gap-5 mt-6">
+        <div class="bg-white p-5 rounded-2xl shadow"><h3 class="font-bold mb-3">Projets</h3><div id="adminProjects"></div></div>
+        <div class="bg-white p-5 rounded-2xl shadow"><h3 class="font-bold mb-3">Messages</h3><div id="adminMessages"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="mt-20 bg-[#0B1E3B] text-white py-8 text-center text-sm"><p class="font-black">JVL <span class="text-[#D4AF37]">SAS</span> - DIGITAL SOLUTIONS</p><p class="text-white/60 mt-1">Kinshasa, RDC • +243 983 267 255</p></footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// ===== CONFIG - CHANGE ICI =====
+const SUPABASE_URL = "https://dqiwymimpqaorfwafrav.supabase.co";
+const SUPABASE_KEY = "sb_publishable_pTNJFk725h2vRnrXwbps-w_MubEw-Vh";
+// ===============================
+
+let allProjects=[], allServices=[], allMessages=[];
+
+function applyTheme(){
+  const t = localStorage.getItem('jvl_theme') || 'light';
+  document.documentElement.classList.toggle('dark', t==='dark');
+  document.getElementById('themeIcon').innerHTML = t==='dark' ? '<i class="fa-solid fa-sun text-amber-500"></i>' : '<i class="fa-solid fa-moon"></i>';
+}
+function toggleTheme(){
+  const cur = localStorage.getItem('jvl_theme') || 'light';
+  localStorage.setItem('jvl_theme', cur==='dark' ? 'light' : 'dark');
+  applyTheme();
+}
+applyTheme();
+
+function showPage(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  document.getElementById('menu-toggle').checked=false;
+  window.scrollTo({top:0});
+  if(name==='admin') checkAdmin();
+}
+
+async function loadPublic(){
+  const {data:p} = await supabaseClient.from('projects').select('*').order('created_at',{ascending:false});
+  const {data:s} = await supabaseClient.from('services').select('*').order('id');
+  allProjects = p||[]; allServices = s||[];
+  document.getElementById('projCount').textContent = `(${allProjects.length})`;
+  document.getElementById('projEmpty').classList.toggle('hidden', allProjects.length!==0);
+  const card = (proj)=>`
+    <div class="bg-white rounded-2xl shadow overflow-hidden">
+      <div class="h-40 bg-[#0B1E3B] flex items-center justify-center overflow-hidden">${proj.image_url ? `<img src="${proj.image_url}" class="w-full h-full object-cover">` : `<i class="fa-solid fa-briefcase text-5xl text-[#D4AF37]"></i>`}</div>
+      <div class="p-5"><span class="text-xs bg-[#D4AF37] px-2 py-1 rounded-full font-bold">${proj.category}</span><h3 class="font-bold mt-2">${proj.title}</h3><p class="text-sm text-slate-500">${proj.description||''}</p></div>
+    </div>`;
+  document.getElementById('homeGrid').innerHTML = allProjects.slice(0,3).map(card).join('') || '<p class="text-slate-500">Aucun projet.</p>';
+  document.getElementById('projetsGrid').innerHTML = allProjects.map(card).join('');
+  document.getElementById('servicesGrid').innerHTML = allServices.map(s=>`
+    <div class="bg-white p-6 rounded-2xl shadow"><i class="${s.icon||'fa-solid fa-globe'} text-3xl text-[#D4AF37]"></i><h3 class="font-bold mt-3">${s.title}</h3><p class="text-sm text-slate-500">${s.description||''}</p></div>`).join('');
+}
+
+async function sendMessage(e){
+  e.preventDefault();
+  const {error} = await supabaseClient.from('messages').insert([{nom:document.getElementById('c_nom').value, email:document.getElementById('c_email').value, message:document.getElementById('c_msg').value}]);
+  if(error){ alert(error.message); return; }
+  document.getElementById('contactSuccess').classList.remove('hidden');
+  e.target.reset();
+}
+
+async function checkAdmin(){
+  const {data:{session}} = await supabaseClient.auth.getSession();
+  const logged = !!session;
+  document.getElementById('adminLogin').style.display = logged ? 'none':'flex';
+  document.getElementById('adminDash').classList.toggle('hidden', !logged);
+  if(logged){
+    document.getElementById('adminEmail').textContent = session.user.email;
+    loadAdmin();
+  }
+}
+async function doLogin(e){
+  e.preventDefault();
+  const {error} = await supabaseClient.auth.signInWithPassword({email:document.getElementById('loginEmail').value, password:document.getElementById('loginPass').value});
+  if(error){ const el=document.getElementById('loginError'); el.textContent='Identifiants incorrects'; el.classList.remove('hidden'); return; }
+  checkAdmin();
+}
+async function doLogout(){ await supabaseClient.auth.signOut(); checkAdmin(); }
+
+async function loadAdmin(){
+  const {data:p} = await supabaseClient.from('projects').select('*').order('created_at',{ascending:false});
+  const {data:m} = await supabaseClient.from('messages').select('*').order('created_at',{ascending:false});
+  const {data:s} = await supabaseClient.from('services').select('*');
+  allProjects=p||[]; allMessages=m||[]; allServices=s||[];
+  document.getElementById('statProjets').textContent = allProjects.length;
+  document.getElementById('statMessages').textContent = allMessages.length;
+  document.getElementById('statServices').textContent = allServices.length;
+  document.getElementById('adminProjects').innerHTML = allProjects.map(x=>`<div class="flex justify-between border-b py-2"><span>${x.title} <small class="text-slate-400">${x.category}</small></span><button onclick="deleteProject(${x.id})" class="text-red-500 font-bold">X</button></div>`).join('') || 'Aucun';
+  document.getElementById('adminMessages').innerHTML = allMessages.map(x=>`<div class="border-b py-2"><b>${x.nom} - ${x.email}</b><p class="text-sm">${x.message}</p><button onclick="deleteMessage(${x.id})" class="text-red-500 text-xs font-bold">Supprimer</button></div>`).join('') || 'Aucun message';
+  loadPublic();
+}
+async function addProject(e){
+  e.preventDefault();
+  const {error} = await supabaseClient.from('projects').insert([{title:document.getElementById('p_title').value, category:document.getElementById('p_cat').value, image_url:document.getElementById('p_img').value||null, description:document.getElementById('p_desc').value}]);
+  if(error){ alert(error.message); return; }
+  e.target.reset(); loadAdmin();
+}
+async function deleteProject(id){ if(!confirm('Supprimer ?')) return; await supabaseClient.from('projects').delete().eq('id',id); loadAdmin(); }
+async function deleteMessage(id){ if(!confirm('Supprimer ce message ?')) return; await supabaseClient.from('messages').delete().eq('id',id); loadAdmin(); }
+
+// PWA
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(()=>{});
+  });
+}
+if(window.location.pathname==='/admin' || window.location.hash==='#admin'){ showPage('admin'); }
+loadPublic();
+</script>
+</body>
+</html>
