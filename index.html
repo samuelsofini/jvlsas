@@ -45,7 +45,7 @@
     <a href="#" onclick="showPage('contact');return false" class="block py-3"><i class="fa-solid fa-envelope mr-3 text-[#D4AF37]"></i> Contact</a>
   </nav>
 </header>
-<a href="https://wa.me/243983267255?text=Bonjour%20JVL%20SAS%2C%20je%20veux%20un%20projet%20!" target="_blank" class="fixed bottom-5 right-5 z-50 w-14 h-14 bg-green-500 rounded-full flex items-center justify-center text-white text-2xl shadow-lg"><i class="fa-brands fa-【entity-whatsapp¦canonical_name=WhatsApp】"></i></a>
+<a href="https://wa.me/243983267255?text=Bonjour%20JVL%20SAS%2C%20je%20veux%20un%20projet%20!" target="_blank" class="fixed bottom-5 right-5 z-50 w-14 h-14 bg-green-500 rounded-full flex items-center justify-center text-white text-2xl shadow-lg"><i class="fa-brands fa-whatsapp"></i></a>
 <div class="pt-20">
 <div id="page-home" class="page active">
   <section class="bg-gradient-to-br from-[#0B1E3B] via-[#123a73] to-[#0B1E3B] pt-12 pb-20 px-5 text-white">
@@ -81,7 +81,7 @@
     <div class="grid md:grid-cols-2 gap-5">
       <div class="bg-white p-6 rounded-2xl shadow"><i class="fa-solid fa-code text-4xl text-[#D4AF37]"></i><h3 class="font-bold mt-2">Développement Web</h3><p class="text-sm text-slate-500">PHP, JS, Tailwind, Supabase. Sites rapides et modernes.</p></div>
       <div class="bg-white p-6 rounded-2xl shadow"><i class="fa-solid fa-database text-4xl text-[#D4AF37]"></i><h3 class="font-bold mt-2">Supabase / PostgreSQL</h3><p class="text-sm text-slate-500">Backend, Auth, Realtime, Storage.</p></div>
-      <div class="bg-white p-6 rounded-2xl shadow"><i class="fa-solid fa-mobile-screen text-4xl text-[#D4AF37]"></i><h3 class="font-bold mt-2">Mobile / PWA</h3><p class="text-sm text-slate-500">Android & iOS, installable comme 【entity-WhatsApp¦canonical_name=WhatsApp】.</p></div>
+      <div class="bg-white p-6 rounded-2xl shadow"><i class="fa-solid fa-mobile-screen text-4xl text-[#D4AF37]"></i><h3 class="font-bold mt-2">Mobile / PWA</h3><p class="text-sm text-slate-500">Android & iOS, installable comme WhatsApp.</p></div>
       <div class="bg-white p-6 rounded-2xl shadow"><i class="fa-solid fa-shield-halved text-4xl text-[#D4AF37]"></i><h3 class="font-bold mt-2">Cybersécurité</h3><p class="text-sm text-slate-500">Protection, sauvegardes, bonnes pratiques.</p></div>
     </div>
   </section>
@@ -239,4 +239,4 @@ async function loadAdmin(){
 }
 async function addProject(e){
   e.preventDefault();
-  const {error} = await supabaseClient.from('projects').insert([{title:document.getElementById
+  const {error} = await supabaseClient.from('projects').insert([{title:document.getElementById('p_title').value, category:document.getElementById('p_cat').value
