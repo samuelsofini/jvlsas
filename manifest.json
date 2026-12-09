@@ -1,0 +1,16 @@
+{
+  "name": "JVL SAS - DIGITAL SOLUTIONS",
+  "short_name": "JVL SAS",
+  "description": "JVL SAS crée des sites web, applications et solutions sur-mesure pour les entreprises en RDC.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B1E3B",
+  "theme_color": "#0B1E3B",
+  "orientation": "portrait",
+  "lang": "fr",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
