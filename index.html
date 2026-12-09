@@ -6,16 +6,14 @@
 <title>JVL SAS - DIGITAL SOLUTIONS</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-<!-- PWA -->
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#0B1E3B">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="JVL SAS">
 <link rel="apple-touch-icon" href="/icon-192.png">
 <link rel="icon" type="image/png" href="/icon-192.png">
 <style>
+  /* TON CSS PHP EXACT */
   #menu { display: none; }
   #menu-toggle:checked + #menu { display: block !important; }
   .dark body { background-color: #0f172a !important; color: white !important; }
@@ -23,14 +21,13 @@
   .dark .bg-slate-50 { background-color: #0f172a !important; }
   .dark .text-slate-500, .dark .text-slate-600 { color: #cbd5e1 !important; }
   .dark header { background-color: #1e293b !important; }
-  .dark .border { border-color: #334155 !important; }
   input,select,textarea{ color:#000 !important; }
   .page{ display:none; } .page.active{ display:block; }
 </style>
 </head>
 <body class="bg-slate-50">
 
-<!-- HEADER - EXACTEMENT TON PHP -->
+<!-- HEADER.PHP - COPIE EXACTE -->
 <header class="fixed top-0 w-full z-50 bg-white/95 backdrop-blur shadow">
   <div class="max-w-7xl mx-auto flex justify-between items-center px-5 py-3">
     <a href="#" onclick="showPage('home');return false" class="flex items-center gap-2">
@@ -38,7 +35,7 @@
       <div class="leading-none"><p class="font-black text-xl">JVL <span class="text-[#D4AF37]">SAS</span></p><p class="text- tracking- text-slate-500">DIGITAL SOLUTIONS</p></div>
     </a>
     <div class="flex items-center gap-2">
-      <button onclick="toggleTheme()" class="w-11 h-11 bg-slate-100 rounded-lg text-xl flex items-center justify-center"><span id="themeIcon"><i class="fa-solid fa-moon"></i></span></button>
+      <button onclick="toggleTheme()" id="themeBtn" class="w-11 h-11 bg-slate-100 rounded-lg text-xl flex items-center justify-center"><i class="fa-solid fa-moon"></i></button>
       <label for="menu-toggle" class="w-11 h-11 bg-[#0B1E3B] text-white rounded-lg text-xl flex items-center justify-center cursor-pointer"><i class="fa-solid fa-bars"></i></label>
     </div>
   </div>
@@ -51,65 +48,86 @@
     <a href="#" onclick="showPage('contact');return false" class="block py-3"><i class="fa-solid fa-envelope mr-3 text-[#D4AF37]"></i> Contact</a>
   </nav>
 </header>
-<a href="https://wa.me/243983267255?text=Bonjour%20JVL%20SAS%2C%20je%20veux%20un%20projet%20!" target="_blank" class="fixed bottom-5 right-5 z-50 w-14 h-14 bg-green-500 rounded-full flex items-center justify-center text-white text-2xl shadow-lg"><i class="fa-brands fa-whatsapp"></i></a>
+<a href="https://wa.me/243983267255?text=Bonjour%20JVL%20SAS%2C%20je%20veux%20un%20projet%20!" target="_blank" class="fixed bottom-5 right-5 z-50 w-14 h-14 bg-green-500 rounded-full flex items-center justify-center text-white text-2xl shadow-lg"><i class="fa-brands fa-【entity-whatsapp¦canonical_name=WhatsApp】"></i></a>
 
-<div class="pt-">
-<!-- ACCUEIL -->
+<div class="pt-20">
+
+<!-- ACCUEIL - HERO BLEU NUIT DE TON PHP -->
 <div id="page-home" class="page active">
-  <section class="max-w-7xl mx-auto px-5 py-10">
-    <h1 class="text-4xl md:text-6xl font-black leading-tight">On transforme vos idées<br><span class="text-[#D4AF37]">en solutions digitales.</span></h1>
-    <p class="mt-4 text-slate-500 max-w-2xl">JVL SAS crée des sites web, applications et solutions sur-mesure pour les entreprises en RDC.</p>
-    <div class="flex gap-3 mt-8">
-      <button onclick="showPage('projets')" class="bg-[#0B1E3B] text-white px-6 py-3 rounded-xl font-bold">Voir nos projets</button>
-      <button onclick="showPage('contact')" class="border px-6 py-3 rounded-xl font-bold">Nous contacter</button>
+  <section class="bg-gradient-to-br from-[#0B1E3B] via-[#123a73] to-[#0B1E3B] pt-12 pb-20 px-5 text-white">
+    <div class="max-w-7xl mx-auto">
+      <span class="bg-[#D4AF37] text-[#0B1E3B] text-xs font-bold px-3 py-1 rounded-full">AGENCE DIGITALE - KINSHASA</span>
+      <h1 class="text-4xl md:text-6xl font-black mt-5 leading-tight">On transforme vos idées<br>en <span class="text-[#D4AF37]">applications qui rapportent.</span></h1>
+      <p class="text-slate-300 mt-4 max-w-xl">Site vitrine, application web, mobile ou de bureau. JVL SAS conçoit, développe et déploie vos solutions digitales.</p>
+      <div class="flex flex-wrap gap-3 mt-7">
+        <button onclick="showPage('contact')" class="bg-[#D4AF37] text-[#0B1E3B] font-bold px-6 py-3 rounded-xl">Et si on déployait maintenant ? <i class="fa-solid fa-arrow-right"></i></button>
+        <button onclick="showPage('services')" class="bg-white/10 border border-white/20 px-6 py-3 rounded-xl">Voir nos services</button>
+      </div>
     </div>
-    <h2 class="text-2xl font-black mt-16 mb-5">Derniers projets</h2>
+  </section>
+  <section class="max-w-7xl mx-auto px-5 py-12 grid md:grid-cols-3 gap-4">
+    <button onclick="showPage('services')" class="text-left bg-white p-5 rounded-2xl shadow"><i class="fa-solid fa-layer-group text-3xl text-[#0B1E3B]"></i><h3 class="font-bold mt-2">Nos Services</h3><p class="text-sm text-slate-500">Découvrir →</p></button>
+    <button onclick="showPage('specialites')" class="text-left bg-white p-5 rounded-2xl shadow"><i class="fa-solid fa-code text-3xl text-[#D4AF37]"></i><h3 class="font-bold mt-2">Nos Spécialités</h3><p class="text-sm text-slate-500">PHP, MySQL... →</p></button>
+    <button onclick="showPage('projets')" class="text-left bg-white p-5 rounded-2xl shadow"><i class="fa-solid fa-briefcase text-3xl text-[#0B1E3B]"></i><h3 class="font-bold mt-2">Nos Projets</h3><p class="text-sm text-slate-500">Voir nos réalisations →</p></button>
+  </section>
+  <section class="max-w-7xl mx-auto px-5 pb-8">
+    <h2 class="text-2xl font-black mb-5">Derniers projets</h2>
     <div id="homeGrid" class="grid md:grid-cols-3 gap-5"></div>
   </section>
 </div>
 
 <!-- SERVICES -->
 <div id="page-services" class="page">
-  <section class="max-w-7xl mx-auto px-5 py-10"><h2 class="text-3xl font-black mb-6">Nos Services</h2><div id="servicesGrid" class="grid md:grid-cols-3 gap-5"></div></section>
+  <section class="max-w-7xl mx-auto px-5 py-8">
+    <h1 class="text-4xl font-black text-[#0B1E3B]"><i class="fa-solid fa-layer-group text-[#D4AF37]"></i> Nos Services</h1>
+    <div id="servicesGrid" class="grid md:grid-cols-3 gap-4 mt-8"></div>
+  </section>
 </div>
 
 <!-- SPECIALITES -->
 <div id="page-specialites" class="page">
-  <section class="max-w-7xl mx-auto px-5 py-10"><h2 class="text-3xl font-black mb-6">Spécialités</h2>
-  <div class="grid md:grid-cols-2 gap-5">
-    <div class="bg-white p-6 rounded-2xl shadow"><i class="fa-brands fa-react text-4xl text-[#D4AF37]"></i><h3 class="font-bold mt-2">React / Next.js</h3><p class="text-sm text-slate-500">Frontend moderne, rapide, scalable.</p></div>
-    <div class="bg-white p-6 rounded-2xl shadow"><i class="fa-solid fa-database text-4xl text-[#D4AF37]"></i><h3 class="font-bold mt-2">Supabase / PostgreSQL</h3><p class="text-sm text-slate-500">Backend, Auth, Realtime, Storage.</p></div>
-    <div class="bg-white p-6 rounded-2xl shadow"><i class="fa-brands fa-flutter text-4xl text-[#D4AF37]"></i><h3 class="font-bold mt-2">Flutter</h3><p class="text-sm text-slate-500">Apps Android / iOS avec une seule base de code.</p></div>
-    <div class="bg-white p-6 rounded-2xl shadow"><i class="fa-solid fa-cloud text-4xl text-[#D4AF37]"></i><h3 class="font-bold mt-2">Vercel / Cloud</h3><p class="text-sm text-slate-500">Déploiement rapide, sécurisé, partout.</p></div>
-  </div></section>
+  <section class="max-w-7xl mx-auto px-5 py-8">
+    <h2 class="text-3xl font-black mb-6">Spécialités</h2>
+    <div class="grid md:grid-cols-2 gap-5">
+      <div class="bg-white p-6 rounded-2xl shadow"><i class="fa-solid fa-code text-4xl text-[#D4AF37]"></i><h3 class="font-bold mt-2">Développement Web</h3><p class="text-sm text-slate-500">PHP, JS, Tailwind, Supabase. Sites rapides et modernes.</p></div>
+      <div class="bg-white p-6 rounded-2xl shadow"><i class="fa-solid fa-database text-4xl text-[#D4AF37]"></i><h3 class="font-bold mt-2">Supabase / PostgreSQL</h3><p class="text-sm text-slate-500">Backend, Auth, Realtime, Storage.</p></div>
+      <div class="bg-white p-6 rounded-2xl shadow"><i class="fa-solid fa-mobile-screen text-4xl text-[#D4AF37]"></i><h3 class="font-bold mt-2">Mobile / PWA</h3><p class="text-sm text-slate-500">Android & iOS, installable comme 【entity-WhatsApp¦canonical_name=WhatsApp】.</p></div>
+      <div class="bg-white p-6 rounded-2xl shadow"><i class="fa-solid fa-shield-halved text-4xl text-[#D4AF37]"></i><h3 class="font-bold mt-2">Cybersécurité</h3><p class="text-sm text-slate-500">Protection, sauvegardes, bonnes pratiques.</p></div>
+    </div>
+  </section>
 </div>
 
 <!-- PROJETS -->
 <div id="page-projets" class="page">
-  <section class="max-w-7xl mx-auto px-5 py-10">
+  <section class="max-w-7xl mx-auto px-5 py-8">
     <h2 class="text-3xl font-black mb-6">Tous nos Projets <span id="projCount" class="text-[#D4AF37] text-lg"></span></h2>
     <div id="projetsGrid" class="grid md:grid-cols-3 gap-5"></div>
-    <p id="projEmpty" class="hidden text-slate-500">Aucun projet. Ajoute-en depuis /admin</p>
+    <p id="projEmpty" class="hidden text-slate-500">Aucun projet.</p>
   </section>
 </div>
 
 <!-- CONTACT -->
 <div id="page-contact" class="page">
-  <section class="max-w-xl mx-auto px-5 py-10"><h2 class="text-3xl font-black mb-6">Contact</h2>
-  <div id="contactSuccess" class="hidden bg-green-100 text-green-700 p-4 rounded-xl font-bold mb-4">Message envoyé ! On te répond très vite.</div>
-  <form onsubmit="sendMessage(event)" class="bg-white p-6 rounded-2xl shadow space-y-3">
-    <input id="c_nom" required placeholder="Ton nom" class="w-full border p-3 rounded-lg">
-    <input id="c_email" type="email" required placeholder="Email" class="w-full border p-3 rounded-lg">
-    <textarea id="c_msg" required placeholder="Ton projet..." rows="4" class="w-full border p-3 rounded-lg"></textarea>
-    <button class="w-full bg-[#0B1E3B] text-white py-3 rounded-lg font-bold">Envoyer</button>
-  </form>
-  <p class="text-center text-slate-500 text-sm mt-4">Kinshasa, RDC • +243 983 267 255</p>
+  <section class="max-w-xl mx-auto px-5 py-8">
+    <h2 class="text-3xl font-black mb-6">Contact</h2>
+    <div id="contactSuccess" class="hidden bg-green-100 text-green-700 p-4 rounded-xl font-bold mb-4">Message envoyé !</div>
+    <form onsubmit="sendMessage(event)" class="bg-white p-6 rounded-2xl shadow space-y-3">
+      <input id="c_nom" required placeholder="Ton nom" class="w-full border p-3 rounded-lg">
+      <input id="c_email" type="email" required placeholder="Email" class="w-full border p-3 rounded-lg">
+      <textarea id="c_msg" required placeholder="Ton projet..." rows="4" class="w-full border p-3 rounded-lg"></textarea>
+      <button class="w-full bg-[#0B1E3B] text-white py-3 rounded-lg font-bold">Envoyer <i class="fa-solid fa-paper-plane ml-1"></i></button>
+    </form>
+    <div class="bg-white p-6 rounded-2xl shadow mt-5 text-sm space-y-2">
+      <p><i class="fa-solid fa-envelope mr-2 text-[#D4AF37]"></i> contact@jvlsas.cd</p>
+      <p><i class="fa-solid fa-phone mr-2 text-[#D4AF37]"></i> 0983267255</p>
+      <p><i class="fa-solid fa-location-dot mr-2 text-[#D4AF37]"></i> Kinshasa, RDC</p>
+    </div>
   </section>
 </div>
 
-<!-- ADMIN - CACHÉ, PAS DE LIEN DANS LE MENU -->
+<!-- ADMIN - COPIE DE TON admin/login.php + dashboard.php - PAS DE LIEN DANS LE MENU -->
 <div id="page-admin" class="page">
-  <div id="adminLogin" class="min-h- flex items-center justify-center p-4 bg-[#0B1E3B]">
+  <div id="adminLogin" class="bg-[#0B1E3B] min-h-screen flex items-center justify-center p-4" style="margin:-2rem -1.25rem 0 -1.25rem">
     <form onsubmit="doLogin(event)" class="bg-white p-8 rounded-2xl w-full max-w-md shadow-2xl">
       <h1 class="font-black text-2xl text-center mb-1">JVL <span class="text-[#D4AF37]">SAS</span></h1>
       <p class="text-center text-slate-500 text-sm mb-6">Espace réservé</p>
@@ -134,7 +152,7 @@
         <h3 class="font-bold">Ajouter un projet</h3>
         <input id="p_title" required placeholder="Titre" class="w-full border p-3 rounded-lg">
         <select id="p_cat" class="w-full border p-3 rounded-lg"><option>Développement Web</option><option>App Mobile</option><option>Design</option><option>Cybersécurité</option></select>
-        <input id="p_img" placeholder="Lien image https://... (optionnel)" class="w-full border p-3 rounded-lg">
+        <input id="p_img" placeholder="Lien image https://..." class="w-full border p-3 rounded-lg">
         <input id="p_desc" placeholder="Description" class="w-full border p-3 rounded-lg">
         <button class="bg-[#0B1E3B] text-white px-6 py-3 rounded-lg font-bold">Ajouter</button>
       </form>
@@ -146,22 +164,42 @@
   </div>
 </div>
 
-<footer class="mt-20 bg-[#0B1E3B] text-white py-8 text-center text-sm"><p class="font-black">JVL <span class="text-[#D4AF37]">SAS</span> - DIGITAL SOLUTIONS</p><p class="text-white/60 mt-1">Kinshasa, RDC • +243 983 267 255</p></footer>
+<!-- FOOTER.PHP - TON VRAI FOOTER 3 COLONNES -->
+<footer class="bg-[#0B1E3B] text-white pt-12 pb-6 px-5 mt-16">
+  <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-8">
+    <div><p class="font-black text-2xl">JVL <span class="text-[#D4AF37]">SAS</span></p><p class="text-slate-300 text-sm mt-2">Agence digitale à Kinshasa. Sites, applications web, mobiles et de bureau.</p></div>
+    <div><p class="font-bold text-[#D4AF37]">Coordonnées</p><p class="text-sm mt-3"><i class="fa-solid fa-envelope mr-2 text-[#D4AF37]"></i> contact@jvlsas.cd</p><p class="text-sm mt-2"><i class="fa-solid fa-phone mr-2 text-[#D4AF37]"></i> 0983267255</p><p class="text-sm mt-2"><i class="fa-solid fa-location-dot mr-2 text-[#D4AF37]"></i> Kinshasa, RDC</p></div>
+    <div><p class="font-bold text-[#D4AF37]">Liens rapides</p><a href="#" onclick="showPage('home');return false" class="block text-sm mt-3">Accueil</a><a href="#" onclick="showPage('services');return false" class="block text-sm mt-1">Services</a><a href="#" onclick="showPage('projets');return false" class="block text-sm mt-1">Projets</a><a href="#" onclick="showPage('contact');return false" class="block text-sm mt-1">Contact</a></div>
+  </div>
+  <div class="max-w-7xl mx-auto border-t border-white/10 mt-8 pt-4 text-center text-xs text-slate-400">© 2026 JVL SAS - Tous droits réservés - Kinshasa, RDC</div>
+</footer>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-// ===== CONFIG - CHANGE ICI =====
 const SUPABASE_URL = "https://dqiwymimpqaorfwafrav.supabase.co";
 const SUPABASE_KEY = "sb_publishable_pTNJFk725h2vRnrXwbps-w_MubEw-Vh";
-// ===============================
+const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+let allProjects=[], allServices=[];
 
-let allProjects=[], allServices=[], allMessages=[];
+// DEMO - SI SUPABASE EST VIDE, ON AFFICHE ÇA POUR LE PREMIER TEMPS
+const DEMO_PROJECTS = [
+  { title: "Site Vitrine - Entreprise Kinshasa", category: "Développement Web", description: "Site vitrine moderne pour entreprise locale.", image_url: "https://picsum.photos/600/350?random=1", icon: "fa-solid fa-globe" },
+  { title: "Application Web de Gestion", category: "App Web", description: "Gestion stock, clients et factures.", image_url: "https://picsum.photos/600/350?random=2", icon: "fa-solid fa-laptop-code" },
+  { title: "Application Mobile Livraison", category: "App Mobile", description: "Commande et suivi de livraison à Kinshasa.", image_url: "https://picsum.photos/600/350?random=3", icon: "fa-solid fa-mobile-screen" }
+];
+const DEMO_SERVICES = [
+  { title: "Site Vitrine", description: "Présentez votre entreprise, gagnez en crédibilité. Design moderne, responsive, rapide.", icon: "fa-solid fa-globe" },
+  { title: "Site Dynamique", description: "Contenu modifiable, blog, espace admin. Vous modifiez vous-même sans code.", icon: "fa-solid fa-bolt" },
+  { title: "Application Web", description: "Gestion, e-commerce, dashboards, SaaS. Application complète avec base de données.", icon: "fa-solid fa-laptop-code" },
+  { title: "Application Mobile", description: "Android & iOS, rapide et moderne. Installable comme WhatsApp.", icon: "fa-solid fa-mobile-screen" },
+  { title: "Application Bureau", description: "Logiciels Windows pour entreprises. Gestion stock, facturation, clients.", icon: "fa-solid fa-desktop" }
+];
 
 function applyTheme(){
   const t = localStorage.getItem('jvl_theme') || 'light';
   document.documentElement.classList.toggle('dark', t==='dark');
-  document.getElementById('themeIcon').innerHTML = t==='dark' ? '<i class="fa-solid fa-sun text-amber-500"></i>' : '<i class="fa-solid fa-moon"></i>';
+  document.getElementById('themeBtn').innerHTML = t==='dark' ? '<i class="fa-solid fa-sun text-amber-500"></i>' : '<i class="fa-solid fa-moon"></i>';
 }
 function toggleTheme(){
   const cur = localStorage.getItem('jvl_theme') || 'light';
@@ -177,24 +215,18 @@ function showPage(name){
   window.scrollTo({top:0});
   if(name==='admin') checkAdmin();
 }
-
 async function loadPublic(){
   const {data:p} = await supabaseClient.from('projects').select('*').order('created_at',{ascending:false});
   const {data:s} = await supabaseClient.from('services').select('*').order('id');
-  allProjects = p||[]; allServices = s||[];
+  allProjects = (p && p.length > 0) ? p : DEMO_PROJECTS;
+  allServices = (s && s.length > 0) ? s : DEMO_SERVICES;
   document.getElementById('projCount').textContent = `(${allProjects.length})`;
-  document.getElementById('projEmpty').classList.toggle('hidden', allProjects.length!==0);
-  const card = (proj)=>`
-    <div class="bg-white rounded-2xl shadow overflow-hidden">
-      <div class="h-40 bg-[#0B1E3B] flex items-center justify-center overflow-hidden">${proj.image_url ? `<img src="${proj.image_url}" class="w-full h-full object-cover">` : `<i class="fa-solid fa-briefcase text-5xl text-[#D4AF37]"></i>`}</div>
-      <div class="p-5"><span class="text-xs bg-[#D4AF37] px-2 py-1 rounded-full font-bold">${proj.category}</span><h3 class="font-bold mt-2">${proj.title}</h3><p class="text-sm text-slate-500">${proj.description||''}</p></div>
-    </div>`;
-  document.getElementById('homeGrid').innerHTML = allProjects.slice(0,3).map(card).join('') || '<p class="text-slate-500">Aucun projet.</p>';
+  document.getElementById('projEmpty').classList.add('hidden');
+  const card = (proj)=>`<div class="bg-white rounded-2xl shadow overflow-hidden"><div class="h-40 bg-[#0B1E3B] flex items-center justify-center overflow-hidden">${proj.image_url ? `<img src="${proj.image_url}" class="w-full h-full object-cover">` : `<i class="${proj.icon || 'fa-solid fa-briefcase'} text-5xl text-[#D4AF37]"></i>`}</div><div class="p-5"><span class="text-xs bg-[#D4AF37] px-2 py-1 rounded-full font-bold">${proj.category || ''}</span><h3 class="font-bold mt-2">${proj.title}</h3><p class="text-sm text-slate-500">${proj.description||''}</p></div></div>`;
+  document.getElementById('homeGrid').innerHTML = allProjects.slice(0,3).map(card).join('');
   document.getElementById('projetsGrid').innerHTML = allProjects.map(card).join('');
-  document.getElementById('servicesGrid').innerHTML = allServices.map(s=>`
-    <div class="bg-white p-6 rounded-2xl shadow"><i class="${s.icon||'fa-solid fa-globe'} text-3xl text-[#D4AF37]"></i><h3 class="font-bold mt-3">${s.title}</h3><p class="text-sm text-slate-500">${s.description||''}</p></div>`).join('');
+  document.getElementById('servicesGrid').innerHTML = allServices.map(s=>`<div class="bg-white p-6 rounded-2xl shadow"><i class="${s.icon||'fa-solid fa-globe'} text-3xl text-[#D4AF37]"></i><h3 class="font-bold mt-3">${s.title}</h3><p class="text-sm text-slate-500">${s.description||''}</p><a href="#" onclick="showPage('contact');return false" class="block mt-4 bg-[#0B1E3B] text-white text-center py-2 rounded-lg">Voir le détail →</a></div>`).join('');
 }
-
 async function sendMessage(e){
   e.preventDefault();
   const {error} = await supabaseClient.from('messages').insert([{nom:document.getElementById('c_nom').value, email:document.getElementById('c_email').value, message:document.getElementById('c_msg').value}]);
@@ -202,16 +234,12 @@ async function sendMessage(e){
   document.getElementById('contactSuccess').classList.remove('hidden');
   e.target.reset();
 }
-
 async function checkAdmin(){
   const {data:{session}} = await supabaseClient.auth.getSession();
   const logged = !!session;
   document.getElementById('adminLogin').style.display = logged ? 'none':'flex';
   document.getElementById('adminDash').classList.toggle('hidden', !logged);
-  if(logged){
-    document.getElementById('adminEmail').textContent = session.user.email;
-    loadAdmin();
-  }
+  if(logged){ document.getElementById('adminEmail').textContent = session.user.email; loadAdmin(); }
 }
 async function doLogin(e){
   e.preventDefault();
@@ -220,36 +248,13 @@ async function doLogin(e){
   checkAdmin();
 }
 async function doLogout(){ await supabaseClient.auth.signOut(); checkAdmin(); }
-
 async function loadAdmin(){
   const {data:p} = await supabaseClient.from('projects').select('*').order('created_at',{ascending:false});
   const {data:m} = await supabaseClient.from('messages').select('*').order('created_at',{ascending:false});
   const {data:s} = await supabaseClient.from('services').select('*');
-  allProjects=p||[]; allMessages=m||[]; allServices=s||[];
+  allProjects=p||[]; allServices=s||[];
   document.getElementById('statProjets').textContent = allProjects.length;
-  document.getElementById('statMessages').textContent = allMessages.length;
+  document.getElementById('statMessages').textContent = (m||[]).length;
   document.getElementById('statServices').textContent = allServices.length;
-  document.getElementById('adminProjects').innerHTML = allProjects.map(x=>`<div class="flex justify-between border-b py-2"><span>${x.title} <small class="text-slate-400">${x.category}</small></span><button onclick="deleteProject(${x.id})" class="text-red-500 font-bold">X</button></div>`).join('') || 'Aucun';
-  document.getElementById('adminMessages').innerHTML = allMessages.map(x=>`<div class="border-b py-2"><b>${x.nom} - ${x.email}</b><p class="text-sm">${x.message}</p><button onclick="deleteMessage(${x.id})" class="text-red-500 text-xs font-bold">Supprimer</button></div>`).join('') || 'Aucun message';
-  loadPublic();
-}
-async function addProject(e){
-  e.preventDefault();
-  const {error} = await supabaseClient.from('projects').insert([{title:document.getElementById('p_title').value, category:document.getElementById('p_cat').value, image_url:document.getElementById('p_img').value||null, description:document.getElementById('p_desc').value}]);
-  if(error){ alert(error.message); return; }
-  e.target.reset(); loadAdmin();
-}
-async function deleteProject(id){ if(!confirm('Supprimer ?')) return; await supabaseClient.from('projects').delete().eq('id',id); loadAdmin(); }
-async function deleteMessage(id){ if(!confirm('Supprimer ce message ?')) return; await supabaseClient.from('messages').delete().eq('id',id); loadAdmin(); }
-
-// PWA
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js').catch(()=>{});
-  });
-}
-if(window.location.pathname==='/admin' || window.location.hash==='#admin'){ showPage('admin'); }
-loadPublic();
-</script>
-</body>
-</html>
+  document.getElementById('adminProjects').innerHTML = allProjects.map(x=>`<div class="flex justify-between border-b py-2"><span>${x.title} <small class="text-slate-400">${x.category}</small></span><button onclick="deleteProject(${x.id})" class="text-red-500 font-bold">X</button></div>`).join('') || 'Aucun - les 3 projets demo affichés sur le site ne sont pas en base';
+  document.getElementById('adminMessages').innerHTML = (m||[]).
