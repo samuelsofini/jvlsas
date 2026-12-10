@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin - JVL SAS</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0B1E3B">
+<link rel="icon" type="image/png" href="/icon-192.png">
+<style>
+  *{box-sizing:border-box}
+  .dark body{background:#0f172a !important;color:#fff !important}
+  .dark .bg-white{background:#1e293b !important;color:#fff !important}
+  .dark .bg-slate-50{background:#0f172a !important}
+  .dark .text-slate-500{color:#cbd5e1 !important}
+  .dark .border-slate-200{border-color:#334155 !important}
+  input,select,textarea{color:#000 !important;background:#fff}
+  .tab-on{background:#0B1E3B;color:#fff}
+</style>
+</head>
+<body class="bg-slate-50 min-h-screen">
+
+<!-- LOGIN -->
+<div id="login" class="hidden min-h-screen bg-gradient-to-br from-[#0B1E3B] via-[#123a73] to-[#0B1E3B] flex items-center justify-center p-4">
+  <form onsubmit="doLogin(event)" class="bg-white p-8 rounded-2xl w-full max-w-md shadow-2xl">
+    <div class="w-14 h-14 mx-auto bg-[#0B1E3B] rounded-xl flex items-center justify-center text-[#D4AF37] font-black text-2xl">J</div>
+    <h1 class="font-black text-2xl text-center mt-3">JVL <span class="text-[#D4AF37]">SAS</span></h1>
+    <p class="text-center text-slate-500 text-sm mb-6">Espace administrateur</p>
+    <p id="loginError" class="hidden bg-red-100 text-red-600 p-3 rounded mb-4 text-sm"></p>
+    <input id="loginEmail" type="email" autocomplete="username" placeholder="Email admin" required class="w-full border p-3 rounded-lg mb-3">
+    <input id="loginPass" type="password" autocomplete="current-password" placeholder="Mot de passe" required class="w-full border p-3 rounded-lg mb-4">
+    <button id="loginBtn" class="w-full bg-[#0B1E3B] text-white py-3 rounded-lg font-bold">Se connecter</button>
+    <a href="/" class="block text-center text-sm text-slate-500 mt-4">← Retour au site</a>
+  </form>
+</div>
+
+<!-- DASHBOARD -->
+<div id="app" class="hidden">
+  <header class="bg-[#0B1E3B] text-white sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <div class="w-9 h-9 bg-white/10 rounded-lg flex items-center justify-center text-[#D4AF37] font-black">J</div>
+        <div class="leading-tight"><p class="font-black">JVL <span class="text-[#D4AF37]">ADMIN</span></p><p id="adminEmail" class="text-xs text-slate-300 truncate max-w-[40vw]"></p></div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="toggleTheme()" aria-label="Thème" class="w-10 h-10 bg-white/10 rounded-lg"><i id="themeIcon" class="fa-solid fa-moon"></i></button>
+        <a href="/" aria-label="Voir le site" class="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center"><i class="fa-solid fa-globe"></i></a>
+        <button onclick="doLogout()" class="bg-red-500 px-3 h-10 rounded-lg text-sm font-bold"><i class="fa-solid fa-right-from-bracket"></i> <span class="hidden sm:inline">Déconnexion</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto p-4">
+    <div class="grid grid-cols-3 gap-3">
+      <div class="bg-white p-4 rounded-xl shadow"><p id="statProjects" class="text-2xl font-black">0</p><p class="text-slate-500 text-sm"><i class="fa-solid fa-briefcase text-[#D4AF37]"></i> Projets</p></div>
+      <div class="bg-white p-4 rounded-xl shadow"><p id="statServices" class="text-2xl font-black">0</p><p class="text-slate-500 text-sm"><i class="fa-solid fa-layer-group text-[#D4AF37]"></i> Services</p></div>
+      <div class="bg-white p-4 rounded-xl shadow"><p id="statMessages" class="text-2xl font-black">0</p><p class="text-slate-500 text-sm"><i class="fa-solid fa-envelope text-[#D4AF37]"></i> Messages</p></div>
+    </div>
+
+    <div class="flex gap-2 mt-5 overflow-x-auto">
+      <button data-tab="projects" onclick="setTab('projects')" class="tab px-4 py-2 rounded-full text-sm font-bold bg-white shadow whitespace-nowrap">Projets</button>
+      <button data-tab="services" onclick="setTab('services')" class="tab px-4 py-2 rounded-full text-sm font-bold bg-white shadow whitespace-nowrap">Services</button>
+      <button data-tab="messages" onclick="setTab('messages')" class="tab px-4 py-2 rounded-full text-sm font-bold bg-white shadow whitespace-nowrap">Messages</button>
+    </div>
+
+    <!-- Formulaire projets / services -->
+    <section id="formBox" class="bg-white p-5 rounded-2xl shadow mt-4">
+      <div class="flex justify-between items-center mb-3">
+        <h2 id="formTitle" class="font-bold"></h2>
+        <button id="cancelEdit" type="button" onclick="resetForm()" class="hidden text-sm text-slate-500 underline">Annuler</button>
+      </div>
+      <form id="form" onsubmit="saveItem(event)" class="space-y-3"></form>
+    </section>
+
+    <section class="bg-white p-5 rounded-2xl shadow mt-4">
+      <h2 id="listTitle" class="font-bold mb-3"></h2>
+      <div id="list"></div>
+    </section>
+  </main>
+</div>
+
+<div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-3 rounded-xl text-white text-sm font-bold shadow-lg max-w-[90vw]"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://dqiwymimpqaorfwafrav.supabase.co";
+const SUPABASE_KEY = "sb_publishable_pTNJFk725h2vRnrXwbps-w_MubEw-Vh";
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeIcon = i => {
+  i = String(i || '').trim();
+  if (!i || !/^[\w\- ]+$/.test(i)) return 'fa-solid fa-star';
+  return /\bfa-(solid|regular|brands)\b/.test(i) ? i : 'fa-solid ' + i;
+};
+
+const CATS = ['Développement Web','App Mobile','E-commerce','Design','Cybersécurité'];
+const FIELDS = {
+  projects: [
+    ['title','Titre',true],
+    ['category','Catégorie',false,'select'],
+    ['image_url','Lien image https://...'],
+    ['description','Description'],
+    ['icon','Icône ex: fa-solid fa-taxi'],
+    ['price','Prix ex: 300$ (optionnel)']
+  ],
+  services: [
+    ['title','Titre',true],
+    ['description','Description'],
+    ['icon','Icône ex: fa-solid fa-globe'],
+    ['price','Prix ex: À partir de 150$']
+  ]
+};
+const LABELS = { projects:['Ajouter un projet','Modifier le projet','Projets'], services:['Ajouter un service','Modifier le service','Services'], messages:['','','Messages reçus'] };
+
+let data = { projects: [], services: [], messages: [] };
+let tab = 'projects', editingId = null, currentUser = null;
+
+/* THEME */
+function getTheme(){ try { return localStorage.getItem('jvl_theme') || 'light'; } catch(e){ return 'light'; } }
+function applyTheme(){
+  const d = getTheme() === 'dark';
+  document.documentElement.classList.toggle('dark', d);
+  const ic = $('themeIcon'); if (ic) ic.className = d ? 'fa-solid fa-sun text-amber-400' : 'fa-solid fa-moon';
+}
+function toggleTheme(){ try { localStorage.setItem('jvl_theme', getTheme() === 'dark' ? 'light' : 'dark'); } catch(e){} applyTheme(); }
+
+/* TOAST */
+let toastTimer;
+function toast(msg, ok = true){
+  const t = $('toast');
+  t.textContent = msg;
+  t.className = 'fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-3 rounded-xl text-white text-sm font-bold shadow-lg max-w-[90vw] ' + (ok ? 'bg-green-600' : 'bg-red-600');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.add('hidden'), 3500);
+}
+
+/* AUTH */
+function setSession(session){
+  const uid = session ? session.user.id : null;
+  $('login').classList.toggle('hidden', !!session);
+  $('app').classList.toggle('hidden', !session);
+  if (uid === currentUser) return;
+  currentUser = uid;
+  if (session) {
+    $('adminEmail').textContent = session.user.email;
+    setTimeout(loadAll, 0);
+  } else {
+    data = { projects: [], services: [], messages: [] };
+  }
+}
+async function doLogin(e){
+  e.preventDefault();
+  const err = $('loginError'), btn = $('loginBtn');
+  err.classList.add('hidden'); btn.disabled = true; btn.textContent = 'Connexion...';
+  const { error } = await sb.auth.signInWithPassword({ email: $('loginEmail').value.trim(), password: $('loginPass').value });
+  btn.disabled = false; btn.textContent = 'Se connecter';
+  if (error) { err.textContent = 'Email ou mot de passe incorrect.'; err.classList.remove('hidden'); return; }
+  $('loginPass').value = '';
+}
+async function doLogout(){
+  await sb.auth.signOut();
+  setSession(null);
+}
+
+/* DONNÉES */
+async function loadAll(){
+  const [p, s, m] = await Promise.all([
+    sb.from('projects').select('*').order('created_at', { ascending: false }),
+    sb.from('services').select('*').order('id', { ascending: true }),
+    sb.from('messages').select('*').order('created_at', { ascending: false })
+  ]);
+  const failed = [p, s, m].find(r => r.error);
+  if (failed) toast('Erreur Supabase : ' + failed.error.message, false);
+  data.projects = p.data || []; data.services = s.data || []; data.messages = m.data || [];
+  $('statProjects').textContent = data.projects.length;
+  $('statServices').textContent = data.services.length;
+  $('statMessages').textContent = data.messages.length;
+  render();
+}
+
+/* UI */
+function setTab(t){ tab = t; resetForm(); render(); }
+
+function renderForm(){
+  const box = $('formBox');
+  box.classList.toggle('hidden', tab === 'messages');
+  if (tab === 'messages') return;
+  const item = editingId ? data[tab].find(x => x.id === editingId) : null;
+  $('formTitle').textContent = LABELS[tab][item ? 1 : 0];
+  $('cancelEdit').classList.toggle('hidden', !item);
+  $('form').innerHTML = FIELDS[tab].map(([key, ph, req, type]) => {
+    const v = item ? (item[key] ?? '') : '';
+    if (type === 'select') {
+      const cur = v || CATS[0];
+      const opts = CATS.includes(cur) ? CATS : [cur, ...CATS];
+      return `<select name="${key}" class="w-full border p-3 rounded-lg">${opts.map(o => `<option ${o === cur ? 'selected' : ''}>${esc(o)}</option>`).join('')}</select>`;
+    }
+    return `<input name="${key}" value="${esc(v)}" placeholder="${esc(ph)}" ${req ? 'required' : ''} class="w-full border p-3 rounded-lg">`;
+  }).join('') + `<button class="bg-[#0B1E3B] text-white px-6 py-3 rounded-lg font-bold">${item ? 'Enregistrer' : 'Ajouter'}</button>`;
+}
+
+function renderList(){
+  $('listTitle').textContent = LABELS[tab][2] + ' (' + data[tab].length + ')';
+  let html;
+  if (tab === 'messages') {
+    html = data.messages.map(m => `<div class="py-3 border-b border-slate-200 text-sm">
+      <div class="flex justify-between gap-2"><b>${esc(m.nom)}</b><span class="text-slate-500 text-xs">${m.created_at ? new Date(m.created_at).toLocaleString('fr-FR') : ''}</span></div>
+      <p class="text-slate-500">${esc(m.email)}</p>
+      <p class="mt-1">${esc(m.message)}</p>
+      <div class="flex gap-3 mt-2">
+        <a href="mailto:${esc(m.email)}?subject=${encodeURIComponent('JVL SAS - votre projet')}" class="text-[#0B1E3B] font-bold dark:text-white"><i class="fa-solid fa-reply"></i> Répondre</a>
+        <button onclick="removeItem(${Number(m.id)})" class="text-red-500 font-bold"><i class="fa-solid fa-trash"></i> Supprimer</button>
+      </div></div>`).join('');
+  } else {
+    html = data[tab].map(x => `<div class="flex items-center gap-3 py-3 border-b border-slate-200">
+      <div class="w-10 h-10 shrink-0 rounded-lg bg-[#0B1E3B] text-[#D4AF37] flex items-center justify-center"><i class="${esc(safeIcon(x.icon))}"></i></div>
+      <div class="min-w-0 flex-1 text-sm"><p class="font-bold truncate">${esc(x.title)}</p><p class="text-slate-500 truncate">${esc(x.category || x.price || '')}${x.category && x.price ? ' · ' + esc(x.price) : ''}</p></div>
+      <button onclick="editItem(${Number(x.id)})" aria-label="Modifier" class="w-9 h-9 rounded-lg bg-slate-100 text-[#0B1E3B]"><i class="fa-solid fa-pen"></i></button>
+      <button onclick="removeItem(${Number(x.id)})" aria-label="Supprimer" class="w-9 h-9 rounded-lg bg-red-100 text-red-600"><i class="fa-solid fa-trash"></i></button>
+    </div>`).join('');
+  }
+  $('list').innerHTML = html || '<p class="text-slate-500 text-sm">Rien pour le moment.</p>';
+}
+
+function render(){
+  document.querySelectorAll('.tab').forEach(b => {
+    const on = b.dataset.tab === tab;
+    b.classList.toggle('tab-on', on);
+    b.classList.toggle('bg-white', !on);
+  });
+  renderForm(); renderList();
+}
+
+/* CRUD */
+function resetForm(){ editingId = null; renderForm(); }
+function editItem(id){ editingId = id; renderForm(); $('formBox').scrollIntoView({ behavior: 'smooth' }); }
+
+async function saveItem(e){
+  e.preventDefault();
+  const row = {};
+  new FormData($('form')).forEach((v, k) => { row[k] = String(v).trim(); });
+  if (row.icon) row.icon = safeIcon(row.icon);
+  const run = r => editingId ? sb.from(tab).update(r).eq('id', editingId) : sb.from(tab).insert([r]);
+  let { error } = await run(row);
+  let noPrice = false;
+  if (error && 'price' in row && /price/i.test(error.message)) {
+    delete row.price;                       // colonne price absente de projects
+    noPrice = true;
+    ({ error } = await run(row));
+  }
+  if (error) { toast('Erreur : ' + error.message, false); return; }
+  if (noPrice) toast('Enregistré sans le prix : ajoute la colonne price (SQL)', false);
+  else toast(editingId ? 'Modifié ✔' : 'Ajouté ✔');
+  resetForm(); loadAll();
+}
+
+async function removeItem(id){
+  if (!confirm('Supprimer définitivement ?')) return;
+  const { error } = await sb.from(tab).delete().eq('id', id);
+  if (error) { toast('Erreur : ' + error.message, false); return; }
+  toast('Supprimé'); loadAll();
+}
+
+/* DÉMARRAGE */
+applyTheme();
+sb.auth.getSession().then(({ data: d }) => setSession(d.session));
+sb.auth.onAuthStateChange((_evt, session) => setSession(session));
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(console.warn));
+}
+</script>
+</body>
+</html>
