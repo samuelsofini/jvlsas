@@ -1,5 +1,5 @@
 const CACHE = 'jvl-v7';
-const CORE = ['/', '/manifest.json', '/icon-192-3.png', '/icon-512-3.png'];
+const CORE = ['/', '/manifest.json', '/icon-192.png', '/icon-512.png'];
 const CDN = ['cdn.tailwindcss.com', 'cdnjs.cloudflare.com', 'cdn.jsdelivr.net', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 
 self.addEventListener('install', e => {
